@@ -337,16 +337,6 @@
       if (timeline.scrollTrigger) activeScrollTriggers.add(timeline.scrollTrigger);
     }
 
-    const journey = document.querySelector('.hero-itinerary');
-    if (journey) {
-      createScrubbedMotion(journey, { '--journey-progress': 0 }, { '--journey-progress': 1 }, {
-        trigger: journey,
-        start: 'top 88%',
-        end: 'top 48%',
-        scrub: 0.35
-      });
-    }
-
     document.querySelectorAll('.timeline, .story-timeline').forEach(timeline => {
       timeline.classList.add('motion-line');
       gsap.set(timeline, { '--motion-progress': 0 });

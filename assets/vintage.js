@@ -12,6 +12,18 @@
   let chapterReturn = 0;
   let chapterAnimation;
 
+  const itinerary = document.querySelector('.hero-itinerary');
+  if (itinerary) {
+    if (reducedMotion.matches) {
+      itinerary.style.setProperty('--journey-progress', '1');
+    } else {
+      itinerary.style.setProperty('--journey-progress', '0');
+      window.setTimeout(() => {
+        itinerary.style.setProperty('--journey-progress', '1');
+      }, 1150);
+    }
+  }
+
   document.querySelectorAll('.chapter-connection a').forEach(link => {
     link.addEventListener('click', event => {
       const target = document.querySelector(link.getAttribute('href'));
@@ -66,8 +78,10 @@
   function selectFilm() {
     video.pause();
     video.classList.remove('is-playing');
-    const poster = mobile.matches ? 'assets/panorama-mobile.webp?v=2' : 'assets/panorama-desktop.webp';
-    const source = mobile.matches ? 'Animations/FinalMobileView.mp4' : 'Animations/WebView.mp4';
+    const poster = reducedMotion.matches
+      ? (mobile.matches ? 'assets/panorama-mobile-end.webp?v=2' : 'assets/panorama-desktop-end.webp')
+      : (mobile.matches ? 'assets/panorama-mobile.webp?v=2' : 'assets/panorama-desktop.webp');
+    const source = mobile.matches ? 'Animations/mobile-720x1280.mp4' : 'Animations/desktop-1920x1080.mp4';
     video.poster = poster;
     if ((reducedMotion.matches || constrainedConnection) && !playRequested) {
       video.removeAttribute('src');
