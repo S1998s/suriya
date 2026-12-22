@@ -54,7 +54,7 @@ for (const [route, section] of oldRoutes) {
   const destination = `${'../'.repeat(route.split('/').length - 1)}#${section}`;
   const directory = path.join(output, route);
   await mkdir(directory, { recursive: true });
-  await writeFile(path.join(directory, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="0;url=${destination}"><title>Shanmugavel Ravichandran</title></head><body><a href="${destination}">Continue to the journey</a></body></html>`);
+  await writeFile(path.join(directory, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="0;url=${destination}"><title>Shanmugavel Ravichandran | A Life Across Four Places</title></head><body><a href="${destination}">Continue to the journey</a></body></html>`);
 }
 const legacyPhotos = path.join(output, 'personal/photos');
 await mkdir(legacyPhotos, { recursive: true });
