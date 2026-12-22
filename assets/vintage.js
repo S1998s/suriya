@@ -79,9 +79,11 @@
     video.pause();
     video.classList.remove('is-playing');
     const poster = reducedMotion.matches
-      ? (mobile.matches ? 'assets/panorama-mobile-end.webp?v=2' : 'assets/panorama-desktop-end.webp')
-      : (mobile.matches ? 'assets/panorama-mobile.webp?v=2' : 'assets/panorama-desktop.webp');
-    const source = mobile.matches ? 'Animations/mobile-720x1280.mp4' : 'Animations/desktop-1920x1080.mp4';
+      ? (mobile.matches ? 'assets/panorama-mobile-end.webp?v=4' : 'assets/panorama-desktop-end.webp?v=4')
+      : (mobile.matches ? 'assets/panorama-mobile.webp?v=4' : 'assets/panorama-desktop.webp?v=4');
+    const source = mobile.matches
+      ? 'Animations/mobile-720x1280.mp4?v=4'
+      : 'Animations/desktop-1920x1080.mp4?v=4';
     video.poster = poster;
     if ((reducedMotion.matches || constrainedConnection) && !playRequested) {
       video.removeAttribute('src');
