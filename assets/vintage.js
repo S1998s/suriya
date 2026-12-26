@@ -5,10 +5,7 @@
   const toggle = document.querySelector('.film-toggle');
   const mobile = window.matchMedia('(max-width: 900px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const connection = navigator.connection;
-  const constrainedConnection = connection?.saveData || ['slow-2g', '2g'].includes(connection?.effectiveType);
   let userPaused = false;
-  let playRequested = false;
   let chapterReturn = 0;
   let chapterAnimation;
 
@@ -68,7 +65,7 @@
   }
 
   function playFilm() {
-    if (document.hidden || userPaused || ((reducedMotion.matches || constrainedConnection) && !playRequested)) return;
+    if (document.hidden || userPaused) return;
     video.play().catch(() => {
       video.classList.remove('is-playing');
       updateToggle();
@@ -78,19 +75,11 @@
   function selectFilm() {
     video.pause();
     video.classList.remove('is-playing');
-    const poster = reducedMotion.matches
-      ? (mobile.matches ? 'assets/panorama-mobile-end.webp?v=4' : 'assets/panorama-desktop-end.webp?v=4')
-      : (mobile.matches ? 'assets/panorama-mobile.webp?v=4' : 'assets/panorama-desktop.webp?v=4');
+    const poster = mobile.matches ? 'assets/panorama-mobile.webp?v=4' : 'assets/panorama-desktop.webp?v=4';
     const source = mobile.matches
       ? 'Animations/mobile-720x1280.mp4?v=4'
       : 'Animations/desktop-1920x1080.mp4?v=4';
     video.poster = poster;
-    if ((reducedMotion.matches || constrainedConnection) && !playRequested) {
-      video.removeAttribute('src');
-      video.load();
-      updateToggle();
-      return;
-    }
     video.src = source;
     video.load();
     playFilm();
@@ -108,7 +97,6 @@
   toggle.addEventListener('click', () => {
     if (video.paused) {
       userPaused = false;
-      playRequested = true;
       if (!video.getAttribute('src')) selectFilm();
       else playFilm();
     } else {
@@ -117,24 +105,11 @@
     }
   });
   mobile.addEventListener('change', selectFilm);
-  reducedMotion.addEventListener('change', () => {
-    playRequested = false;
-    selectFilm();
-  });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) video.pause();
     else playFilm();
   });
-  function startFilmWhenIdle() {
-    const start = () => {
-      if (!video.getAttribute('src')) selectFilm();
-    };
-    if ('requestIdleCallback' in window) window.requestIdleCallback(start, { timeout: 1500 });
-    else window.setTimeout(start, 200);
-  }
-  if (mobile.matches) selectFilm();
-  else if (document.readyState === 'complete') startFilmWhenIdle();
-  else window.addEventListener('load', startFilmWhenIdle, { once: true });
+  selectFilm();
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
